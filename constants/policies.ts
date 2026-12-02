@@ -1,4 +1,4 @@
-export const lastUpdated = "April 9, 2026";
+export const lastUpdated = "December 2, 2026";
 
 export const privacyPolicy = {
   title: "Privacy Policy",
@@ -9,6 +9,7 @@ export const privacyPolicy = {
     "When you sign in, Linkits may receive basic account details such as your name, email address, and profile image from the authentication provider.",
     "Linkits stores the bookmarks you save so they can appear in your dashboard.",
     "Basic technical information such as logs, request times, and device or browser details may be collected to keep the site secure and working properly.",
+    "The directory displays ads from a third-party advertising provider. The provider may use cookies or similar technologies and collect information about your browser and interactions with its ads under its own privacy policy.",
     "Some links on Linkits lead to third-party websites. Those websites have their own privacy policies and Linkits is not responsible for their practices.",
     "This page may be updated if the product changes.",
   ],

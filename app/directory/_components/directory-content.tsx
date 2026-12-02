@@ -2,7 +2,7 @@
 import Navbar from "@/components/layout/navbar";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import { useMemo, useRef, useState } from "react";
+import { Fragment, useMemo, useRef, useState } from "react";
 import { normalizeCategoryValue } from "@/constants/categories";
 import { Tool } from "@/types/tool";
 import Categories from "./categories";
@@ -16,6 +16,7 @@ import { useSavedTools } from "./use-saved-tools";
 import ToolCard from "@/components/tools/toolcard";
 import { useSession } from "next-auth/react";
 import Footer from "@/components/layout/footer";
+import { NativeBanner } from "./native-banner";
 
 interface DirectoryContentProps {
   tools: Tool[];
@@ -197,8 +198,11 @@ export default function DirectoryContent({ tools }: DirectoryContentProps) {
               {filteredTools.length > 0 ? (
                 <>
                   <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4">
-                    {visibleTools.map((tool) => (
-                      <ToolCard key={tool._id} tool={tool} />
+                    {visibleTools.map((tool, index) => (
+                      <Fragment key={tool._id}>
+                        <ToolCard tool={tool} />
+                        {index === 7 && <NativeBanner />}
+                      </Fragment>
                     ))}
                   </div>
                   {hasMore && (
